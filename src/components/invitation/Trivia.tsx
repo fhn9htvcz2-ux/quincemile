@@ -61,7 +61,7 @@ export function Trivia() {
     );
   }
 
-  const current = QUESTIONS[step];
+  const current = QUESTIONS[step]!;
 
   return (
     <div className="w-full max-w-sm text-center">
