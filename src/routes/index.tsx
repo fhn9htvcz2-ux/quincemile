@@ -64,11 +64,19 @@ function Invitation() {
       {/* Portada de bienvenida */}
       <div
         aria-hidden={entered}
-        className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-background px-8 text-center transition-all duration-1000 ${
+        className={`fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-background px-8 text-center transition-all duration-1000 ${
           entered ? "pointer-events-none -translate-y-6 opacity-0" : "opacity-100"
         }`}
       >
-        <p className="eyebrow">Bienvenida</p>
+        <img
+          src={bokehAsset.url}
+          alt=""
+          width={912}
+          height={1280}
+          className="pointer-events-none absolute inset-0 size-full object-cover opacity-60"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/60 via-background/30 to-background/80" />
+        <p className="eyebrow relative">Bienvenida</p>
         <h1 className="mt-6 font-display text-5xl font-light tracking-wide text-foreground">
           Mis 15 · Milena
         </h1>
