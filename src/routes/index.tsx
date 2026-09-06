@@ -77,15 +77,15 @@ function Invitation() {
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/60 via-background/30 to-background/80" />
         <p className="eyebrow relative">Bienvenida</p>
-        <h1 className="mt-6 font-display text-5xl font-light tracking-wide text-foreground">
+        <h1 className="relative mt-6 font-display text-5xl font-light tracking-wide text-foreground">
           Mis 15 · Milena
         </h1>
-        <p className="mt-5 max-w-xs text-[11px] uppercase leading-relaxed tracking-[0.2em] text-muted-foreground">
+        <p className="relative mt-5 max-w-xs text-[11px] uppercase leading-relaxed tracking-[0.2em] text-muted-foreground">
           Quiero que seas parte de esta noche tan importante para mí
         </p>
         <button
           onClick={() => setEntered(true)}
-          className="mt-10 bg-champagne-deep px-10 py-4 text-[11px] font-medium uppercase tracking-[0.3em] text-primary-foreground transition-opacity hover:opacity-90"
+          className="relative mt-10 bg-champagne-deep px-10 py-4 text-[11px] font-medium uppercase tracking-[0.3em] text-primary-foreground transition-opacity hover:opacity-90"
         >
           Ingresar
         </button>
