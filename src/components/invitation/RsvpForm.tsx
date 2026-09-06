@@ -21,7 +21,7 @@ export function RsvpForm() {
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           {asiste === "no"
             ? "Te vamos a extrañar esa noche."
-            : "Tu confirmación quedó registrada. ¡Nos vemos el 24 de julio!"}
+            : "Tu confirmación quedó registrada. ¡Nos vemos el 23 de abril!"}
         </p>
       </div>
     );

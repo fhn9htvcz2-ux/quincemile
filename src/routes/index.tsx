@@ -5,23 +5,23 @@ import { Countdown } from "@/components/invitation/Countdown";
 import { Reveal } from "@/components/invitation/Reveal";
 import { RsvpForm } from "@/components/invitation/RsvpForm";
 import { Trivia } from "@/components/invitation/Trivia";
-import bokeh from "@/assets/quince-bokeh.jpg";
+import bokehAsset from "@/assets/noche-estrellas.jpg.asset.json";
 import portrait from "@/assets/quince-portrait.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mis 15 · Renata — Invitación digital" },
+      { title: "Mis 15 · Milena — Invitación digital" },
       {
         name: "description",
         content:
-          "Invitación digital a los quince de Renata: 24 de julio, 21:00 hs en Salón Bárbara. Confirmá tu asistencia, mirá el dress code y sumá tu canción.",
+          "Invitación digital a los quince de Milena: 23 de abril, 21:00 hs en Jano’s Martínez. Confirmá tu asistencia, mirá el dress code y sumá tu canción.",
       },
-      { property: "og:title", content: "Mis 15 · Renata — Invitación digital" },
+      { property: "og:title", content: "Mis 15 · Milena — Invitación digital" },
       {
         property: "og:description",
         content:
-          "24 de julio, 21:00 hs en Salón Bárbara. Confirmá tu asistencia y sumate a una noche inolvidable.",
+          "23 de abril, 21:00 hs en Jano’s Martínez. Confirmá tu asistencia y sumate a una noche inolvidable.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({
   component: Invitation,
 });
 
-const EVENT_DATE = new Date("2027-07-24T21:00:00-03:00");
+const EVENT_DATE = new Date("2027-04-23T21:00:00-03:00");
 
 function Ornament() {
   return (
@@ -70,7 +70,7 @@ function Invitation() {
       >
         <p className="eyebrow">Bienvenida</p>
         <h1 className="mt-6 font-display text-5xl font-light tracking-wide text-foreground">
-          Mis 15 · Renata
+          Mis 15 · Milena
         </h1>
         <p className="mt-5 max-w-xs text-[11px] uppercase leading-relaxed tracking-[0.2em] text-muted-foreground">
           Quiero que seas parte de esta noche tan importante para mí
@@ -86,20 +86,20 @@ function Invitation() {
       {/* Hero */}
       <header className="relative flex min-h-[92svh] flex-col items-center justify-center overflow-hidden px-7 text-center">
         <img
-          src={bokeh}
+          src={bokehAsset.url}
           alt=""
-          width={1024}
+          width={912}
           height={1280}
-          className="pointer-events-none absolute inset-0 size-full object-cover opacity-45"
+          className="pointer-events-none absolute inset-0 size-full object-cover opacity-70"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/70 via-background/40 to-background" />
         <div className="relative w-full max-w-md">
-          <p className="eyebrow">24 · 07 · 2027</p>
+          <p className="eyebrow">23 · 04 · 2027</p>
           <h2 className="mt-6 font-display text-6xl font-light leading-none tracking-wide text-foreground">
             Mis <span className="italic text-champagne-deep">XV</span>
           </h2>
           <p className="mt-3 font-display text-4xl font-light tracking-[0.18em] text-foreground">
-            Renata
+            Milena
           </p>
           <div className="mt-8">
             <Ornament />
@@ -114,7 +114,7 @@ function Invitation() {
       <Section>
         <Reveal className="text-center">
           <p className="eyebrow">¿Cuándo?</p>
-          <p className="mt-4 font-display text-4xl font-light text-foreground">24 de julio 2027</p>
+          <p className="mt-4 font-display text-4xl font-light text-foreground">23 de abril 2027</p>
           <p className="mt-2 text-xs uppercase tracking-[0.28em] text-muted-foreground">| 21:00 hs |</p>
         </Reveal>
 
@@ -124,12 +124,12 @@ function Invitation() {
 
         <Reveal className="text-center" delay={100}>
           <p className="eyebrow">¿Dónde?</p>
-          <p className="mt-4 font-display text-4xl font-light text-foreground">Salón Bárbara</p>
+          <p className="mt-4 font-display text-4xl font-light text-foreground">Jano’s Martínez</p>
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-            Av. de los Sueños 1520 · Buenos Aires
+            Monseñor Larumbe 821 · Martínez, Buenos Aires
           </p>
           <a
-            href="https://maps.google.com/?q=Salon+Barbara+Buenos+Aires"
+            href="https://maps.google.com/?q=Janos+Martinez+Monsenor+Larumbe+821"
             target="_blank"
             rel="noreferrer"
             className="mt-7 inline-block border border-champagne px-8 py-3 text-[11px] font-medium uppercase tracking-[0.28em] text-champagne-deep transition-colors hover:bg-champagne/20"
@@ -155,7 +155,7 @@ function Invitation() {
         <figure className="relative mx-auto w-full max-w-md px-7 py-20">
           <img
             src={portrait}
-            alt="Renata con su vestido de quince años junto a la ventana"
+            alt="Milena con su vestido de quince años junto a la ventana"
             width={832}
             height={1024}
             loading="lazy"
@@ -228,7 +228,7 @@ function Invitation() {
           <div className="text-center">
             <p className="eyebrow">Confirmá tu asistencia</p>
             <p className="mt-4 text-xs uppercase tracking-[0.2em] text-muted-foreground">
-              Antes del 24 de junio 2027
+              Antes del 23 de marzo 2027
             </p>
           </div>
           <div className="mt-10">
@@ -240,7 +240,7 @@ function Invitation() {
       <footer className="px-7 pb-16 pt-4 text-center">
         <p className="font-display text-2xl font-light tracking-[0.3em] text-foreground">XV</p>
         <p className="mt-3 text-[10px] uppercase tracking-[0.28em] text-muted-foreground">
-          Renata · 24 de julio 2027
+          Milena · 23 de abril 2027
         </p>
       </footer>
     </div>
