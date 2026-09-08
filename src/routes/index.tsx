@@ -6,7 +6,7 @@ import { Reveal } from "@/components/invitation/Reveal";
 import { RsvpForm } from "@/components/invitation/RsvpForm";
 import { Trivia } from "@/components/invitation/Trivia";
 import bokehAsset from "@/assets/noche-estrellas.jpg.asset.json";
-import portrait from "@/assets/quince-portrait.jpg";
+import portraitAsset from "@/assets/milu-retrato.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -123,7 +123,7 @@ function Invitation() {
         <Reveal className="text-center">
           <p className="eyebrow">¿Cuándo?</p>
           <p className="mt-4 font-display text-4xl font-light text-foreground">23 de abril 2027</p>
-          <p className="mt-2 text-xs uppercase tracking-[0.28em] text-muted-foreground">| 21:00 hs |</p>
+          <p className="mt-2 text-xs uppercase tracking-[0.28em] text-muted-foreground">| 21:00 a 05:00 hs |</p>
         </Reveal>
 
         <div className="my-14">
@@ -162,10 +162,10 @@ function Invitation() {
       <Reveal>
         <figure className="relative mx-auto w-full max-w-md px-7 py-20">
           <img
-            src={portrait}
-            alt="Milu con su vestido de quince años junto a la ventana"
-            width={832}
-            height={1024}
+            src={portraitAsset.url}
+            alt="Milu sentada sobre las rocas frente al mar"
+            width={1920}
+            height={1440}
             loading="lazy"
             className="w-full object-cover"
           />

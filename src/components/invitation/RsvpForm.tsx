@@ -96,13 +96,6 @@ export function RsvpForm() {
       </div>
 
       <div>
-        <label className={labelClass} htmlFor="telefono">
-          Teléfono de contacto
-        </label>
-        <input id="telefono" required placeholder="+54 9 11 ..." className={fieldClass} />
-      </div>
-
-      <div>
         <label className={labelClass} htmlFor="mensaje">
           Sumá un mensaje bonito
         </label>
