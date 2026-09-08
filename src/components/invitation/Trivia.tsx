@@ -3,17 +3,27 @@ import { useState } from "react";
 const QUESTIONS = [
   {
     q: "¿Cuál es mi color favorito?",
-    options: ["Champagne", "Negro", "Verde agua"],
-    answer: 0,
+    options: ["Lila", "Bordo", "Turquesa"],
+    answer: 2,
   },
   {
-    q: "¿Qué comida elijo siempre?",
-    options: ["Sushi", "Milanesa con papas", "Ensalada"],
+    q: "¿Cuál es mi animal favorito?",
+    options: ["Panda", "Jirafa", "Flamenco"],
     answer: 1,
   },
   {
-    q: "¿A dónde sueño con viajar?",
-    options: ["París", "Tokio", "Río de Janeiro"],
+    q: "¿Cuál es mi libro favorito?",
+    options: ["Percy Jackson", "Harry Potter", "Los Juegos Del Hambre"],
+    answer: 0,
+  },
+  {
+    q: "¿Qué estación prefiero?",
+    options: ["Invierno", "Primavera", "Verano"],
+    answer: 2,
+  },
+  {
+    q: "¿Cuál es mi viaje soñado?",
+    options: ["París", "Londres", "Maldivas"],
     answer: 0,
   },
 ];

@@ -151,9 +151,8 @@ function Invitation() {
       <Section className="bg-secondary/60">
         <Reveal className="text-center">
           <p className="eyebrow">Dress code</p>
-          <p className="mt-4 font-display text-5xl font-light tracking-wide text-foreground">Elegante</p>
           <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-            Elegante. Los colores azul y plateado se reservan para la quinceañera.
+            Los colores azul y plateado se reservan para la quinceañera.
           </p>
         </Reveal>
       </Section>
