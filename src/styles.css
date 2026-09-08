@@ -203,6 +203,8 @@
 }
 
 @utility silver-button {
+  position: relative;
+  overflow: hidden;
   border: 1px solid var(--silver-deep);
   color: var(--primary);
   background: linear-gradient(
@@ -216,8 +218,59 @@
     inset 0 1px 0 color-mix(in oklab, var(--silver-light) 90%, transparent),
     0 8px 24px color-mix(in oklab, var(--silver-deep) 22%, transparent);
 
+  &::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      color-mix(in oklab, var(--silver-light) 90%, transparent) 48%,
+      transparent 66%
+    );
+    transform: translateX(-120%);
+    animation: button-shine 2.8s ease-in-out infinite;
+  }
+
+  &::after {
+    position: absolute;
+    top: 10%;
+    right: 8%;
+    content: "✦";
+    font-size: 0.55rem;
+    line-height: 1;
+    color: color-mix(in oklab, var(--silver-light) 90%, transparent);
+    opacity: 0;
+    animation: button-sparkle 2.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
   &:hover {
     filter: brightness(1.06);
+  }
+}
+
+@keyframes button-shine {
+  0%, 70%, 100% {
+    transform: translateX(-120%);
+  }
+  35%, 55% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes button-sparkle {
+  0%, 60%, 100% {
+    opacity: 0;
+    transform: scale(0.6) rotate(0deg);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1.15) rotate(12deg);
+  }
+  90% {
+    opacity: 0.3;
+    transform: scale(0.95) rotate(-6deg);
   }
 }
 

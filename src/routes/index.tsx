@@ -76,10 +76,10 @@ function Invitation() {
           className="pointer-events-none absolute inset-0 size-full object-cover"
         />
         <div className="pointer-events-none absolute inset-0 bg-background/10" />
-        <h1 className="metallic-text relative font-display text-6xl font-light tracking-wide">
+        <h1 className="relative font-display text-6xl font-light tracking-wide text-foreground">
           Mis XV
         </h1>
-        <p className="metallic-text relative mt-2 font-script text-7xl">Milu</p>
+        <p className="relative mt-2 font-script text-7xl text-foreground">Milu</p>
         <p className="relative mt-6 max-w-xs text-[11px] uppercase leading-relaxed tracking-[0.2em] text-muted-foreground">
           Quiero que seas parte de esta noche tan importante para mí
         </p>
@@ -103,10 +103,10 @@ function Invitation() {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/5 via-background/10 to-background" />
         <div className="relative w-full max-w-md">
           <p className="eyebrow">23 · 04 · 2027</p>
-          <h2 className="metallic-text mt-6 font-display text-6xl font-light leading-none tracking-wide">
+          <h2 className="mt-6 font-display text-6xl font-light leading-none tracking-wide text-foreground">
             Mis <span className="italic">XV</span>
           </h2>
-          <p className="metallic-text mt-3 font-script text-6xl font-normal">
+          <p className="mt-3 font-script text-6xl font-normal text-foreground">
             Milu
           </p>
           <div className="mt-8">
