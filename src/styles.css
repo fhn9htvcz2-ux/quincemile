@@ -224,25 +224,25 @@
     content: "";
     background: linear-gradient(
       105deg,
-      transparent 35%,
-      color-mix(in oklab, var(--silver-light) 85%, transparent) 48%,
-      transparent 62%
+      transparent 30%,
+      color-mix(in oklab, var(--silver-light) 90%, transparent) 48%,
+      transparent 66%
     );
-    transform: translateX(-110%);
-    animation: button-shine 2.6s ease-in-out infinite;
+    transform: translateX(-120%);
+    animation: button-shine 2.8s ease-in-out infinite;
   }
 
   &::after {
     position: absolute;
-    inset: 0;
+    top: 10%;
+    right: 8%;
     content: "✦";
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.65rem;
-    color: color-mix(in oklab, var(--silver-light) 80%, transparent);
+    font-size: 0.55rem;
+    line-height: 1;
+    color: color-mix(in oklab, var(--silver-light) 90%, transparent);
     opacity: 0;
-    animation: button-sparkle 2.6s ease-in-out infinite;
+    animation: button-sparkle 2.8s ease-in-out infinite;
+    pointer-events: none;
   }
 
   &:hover {
@@ -251,26 +251,26 @@
 }
 
 @keyframes button-shine {
-  0%, 65%, 100% {
-    transform: translateX(-110%);
+  0%, 70%, 100% {
+    transform: translateX(-120%);
   }
-  30%, 50% {
-    transform: translateX(110%);
+  35%, 55% {
+    transform: translateX(120%);
   }
 }
 
 @keyframes button-sparkle {
-  0%, 70%, 100% {
+  0%, 60%, 100% {
     opacity: 0;
-    transform: scale(0.8);
+    transform: scale(0.6) rotate(0deg);
   }
-  80% {
+  75% {
     opacity: 1;
-    transform: scale(1.1);
+    transform: scale(1.15) rotate(12deg);
   }
   90% {
-    opacity: 0.4;
-    transform: scale(1);
+    opacity: 0.3;
+    transform: scale(0.95) rotate(-6deg);
   }
 }
 
