@@ -104,7 +104,7 @@ export function RsvpForm() {
 
       <button
         type="submit"
-        className="mt-2 bg-champagne-deep px-8 py-4 text-[11px] font-medium uppercase tracking-[0.3em] text-primary-foreground transition-opacity hover:opacity-90"
+        className="silver-button mt-2 px-8 py-4 text-[11px] font-medium uppercase tracking-[0.3em] transition-all"
       >
         Enviar confirmación
       </button>

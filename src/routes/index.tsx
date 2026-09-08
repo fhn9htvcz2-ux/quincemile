@@ -36,7 +36,7 @@ function Ornament() {
   return (
     <div className="mx-auto flex w-full max-w-[220px] items-center gap-4">
       <span className="rule-thin flex-1" />
-      <span className="text-champagne">✦</span>
+      <span className="glow-slow metallic-text text-lg">✦</span>
       <span className="rule-thin flex-1" />
     </div>
   );
@@ -64,7 +64,7 @@ function Invitation() {
       {/* Portada de bienvenida */}
       <div
         aria-hidden={entered}
-        className={`fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-background px-8 text-center transition-all duration-1000 ${
+        className={`sparkle-field fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-background px-8 text-center transition-all duration-1000 ${
           entered ? "pointer-events-none -translate-y-6 opacity-0" : "opacity-100"
         }`}
       >
@@ -76,23 +76,23 @@ function Invitation() {
           className="pointer-events-none absolute inset-0 size-full object-cover"
         />
         <div className="pointer-events-none absolute inset-0 bg-background/10" />
-        <h1 className="relative font-display text-6xl font-light tracking-wide text-foreground">
+        <h1 className="metallic-text relative font-display text-6xl font-light tracking-wide">
           Mis XV
         </h1>
-        <p className="relative mt-2 font-script text-7xl text-foreground">Milu</p>
+        <p className="metallic-text relative mt-2 font-script text-7xl">Milu</p>
         <p className="relative mt-6 max-w-xs text-[11px] uppercase leading-relaxed tracking-[0.2em] text-muted-foreground">
           Quiero que seas parte de esta noche tan importante para mí
         </p>
         <button
           onClick={() => setEntered(true)}
-          className="relative mt-10 bg-champagne-deep px-10 py-4 text-[11px] font-medium uppercase tracking-[0.3em] text-primary-foreground transition-opacity hover:opacity-90"
+          className="silver-button relative mt-10 px-10 py-4 text-[11px] font-medium uppercase tracking-[0.3em] transition-all"
         >
           Ingresar
         </button>
       </div>
 
       {/* Hero */}
-      <header className="relative flex min-h-[92svh] flex-col items-center justify-center overflow-hidden px-7 text-center">
+      <header className="sparkle-field relative flex min-h-[92svh] flex-col items-center justify-center overflow-hidden px-7 text-center">
         <img
           src={silverBackground}
           alt=""
@@ -103,10 +103,10 @@ function Invitation() {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/5 via-background/10 to-background" />
         <div className="relative w-full max-w-md">
           <p className="eyebrow">23 · 04 · 2027</p>
-          <h2 className="mt-6 font-display text-6xl font-light leading-none tracking-wide text-foreground">
-            Mis <span className="italic text-champagne-deep">XV</span>
+          <h2 className="metallic-text mt-6 font-display text-6xl font-light leading-none tracking-wide">
+            Mis <span className="italic">XV</span>
           </h2>
-          <p className="mt-3 font-script text-6xl font-normal text-foreground">
+          <p className="metallic-text mt-3 font-script text-6xl font-normal">
             Milu
           </p>
           <div className="mt-8">
@@ -140,7 +140,7 @@ function Invitation() {
             href="https://maps.google.com/?q=Janos+Martinez+Monsenor+Larumbe+821"
             target="_blank"
             rel="noreferrer"
-            className="mt-7 inline-block border border-champagne px-8 py-3 text-[11px] font-medium uppercase tracking-[0.28em] text-champagne-deep transition-colors hover:bg-champagne/20"
+            className="silver-button mt-7 inline-block px-8 py-3 text-[11px] font-medium uppercase tracking-[0.28em] transition-all"
           >
             Cómo llegar
           </a>
@@ -184,7 +184,7 @@ function Invitation() {
           </p>
           <a
             href="#album"
-            className="mt-8 inline-block border border-champagne px-8 py-3 text-[11px] font-medium uppercase tracking-[0.28em] text-champagne-deep transition-colors hover:bg-champagne/20"
+            className="silver-button mt-8 inline-block px-8 py-3 text-[11px] font-medium uppercase tracking-[0.28em] transition-all"
           >
             Ir al álbum
           </a>
@@ -212,7 +212,7 @@ function Invitation() {
           </p>
           <a
             href="#cuenta"
-            className="mt-8 inline-block border border-champagne px-8 py-3 text-[11px] font-medium uppercase tracking-[0.28em] text-champagne-deep transition-colors hover:bg-champagne/20"
+            className="silver-button mt-8 inline-block px-8 py-3 text-[11px] font-medium uppercase tracking-[0.28em] transition-all"
           >
             Ver cuenta
           </a>
