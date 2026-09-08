@@ -11,13 +11,13 @@ import portrait from "@/assets/quince-portrait.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mis 15 · Milena — Invitación digital" },
+      { title: "Mis 15 · Milu — Invitación digital" },
       {
         name: "description",
         content:
-          "Invitación digital a los quince de Milena: 23 de abril, 21:00 hs en Jano’s Martínez. Confirmá tu asistencia, mirá el dress code y sumá tu canción.",
+          "Invitación digital a los quince de Milu: 23 de abril, 21:00 hs en Jano’s Martínez. Confirmá tu asistencia, mirá el dress code y sumá tu canción.",
       },
-      { property: "og:title", content: "Mis 15 · Milena — Invitación digital" },
+      { property: "og:title", content: "Mis 15 · Milu — Invitación digital" },
       {
         property: "og:description",
         content:
@@ -76,9 +76,9 @@ function Invitation() {
           className="pointer-events-none absolute inset-0 size-full object-cover opacity-60"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/60 via-background/30 to-background/80" />
-        <p className="eyebrow relative">Bienvenida</p>
+        <p className="eyebrow relative">Bienvenido</p>
         <h1 className="relative mt-6 font-display text-5xl font-light tracking-wide text-foreground">
-          Mis 15 · Milena
+          Mis 15 · Milu
         </h1>
         <p className="relative mt-5 max-w-xs text-[11px] uppercase leading-relaxed tracking-[0.2em] text-muted-foreground">
           Quiero que seas parte de esta noche tan importante para mí
@@ -106,8 +106,8 @@ function Invitation() {
           <h2 className="mt-6 font-display text-6xl font-light leading-none tracking-wide text-foreground">
             Mis <span className="italic text-champagne-deep">XV</span>
           </h2>
-          <p className="mt-3 font-display text-4xl font-light tracking-[0.18em] text-foreground">
-            Milena
+          <p className="mt-3 font-script text-6xl font-normal text-foreground">
+            Milu
           </p>
           <div className="mt-8">
             <Ornament />
@@ -153,7 +153,7 @@ function Invitation() {
           <p className="eyebrow">Dress code</p>
           <p className="mt-4 font-display text-5xl font-light tracking-wide text-foreground">Elegante</p>
           <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-            Se reserva el color blanco para la quinceañera.
+            Elegante. Los colores azul y plateado se reservan para la quinceañera.
           </p>
         </Reveal>
       </Section>
@@ -163,7 +163,7 @@ function Invitation() {
         <figure className="relative mx-auto w-full max-w-md px-7 py-20">
           <img
             src={portrait}
-            alt="Milena con su vestido de quince años junto a la ventana"
+            alt="Milu con su vestido de quince años junto a la ventana"
             width={832}
             height={1024}
             loading="lazy"
@@ -236,7 +236,7 @@ function Invitation() {
           <div className="text-center">
             <p className="eyebrow">Confirmá tu asistencia</p>
             <p className="mt-4 text-xs uppercase tracking-[0.2em] text-muted-foreground">
-              Antes del 23 de marzo 2027
+              Antes del 20 de marzo 2027
             </p>
           </div>
           <div className="mt-10">
@@ -248,7 +248,7 @@ function Invitation() {
       <footer className="px-7 pb-16 pt-4 text-center">
         <p className="font-display text-2xl font-light tracking-[0.3em] text-foreground">XV</p>
         <p className="mt-3 text-[10px] uppercase tracking-[0.28em] text-muted-foreground">
-          Milena · 23 de abril 2027
+          Milu · 23 de abril 2027
         </p>
       </footer>
     </div>
