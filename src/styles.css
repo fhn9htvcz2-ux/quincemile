@@ -32,6 +32,9 @@
   --color-champagne: var(--champagne);
   --color-champagne-deep: var(--champagne-deep);
   --color-ink-soft: var(--ink-soft);
+  --color-silver-light: var(--silver-light);
+  --color-silver: var(--silver);
+  --color-silver-deep: var(--silver-deep);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -92,6 +95,9 @@
   --champagne: oklch(0.56 0.045 258);
   --champagne-deep: oklch(0.31 0.085 258);
   --ink-soft: oklch(0.42 0.055 258);
+  --silver-light: oklch(0.96 0.006 260);
+  --silver: oklch(0.76 0.018 258);
+  --silver-deep: oklch(0.49 0.028 258);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -174,9 +180,67 @@
   background: linear-gradient(
     90deg,
     transparent,
-    color-mix(in oklab, var(--champagne) 80%, transparent),
+    var(--silver-light),
+    var(--silver-deep),
+    var(--silver-light),
     transparent
   );
+}
+
+@utility metallic-text {
+  color: var(--silver-deep);
+  background-image: linear-gradient(
+    105deg,
+    var(--silver-deep) 8%,
+    var(--silver-light) 38%,
+    var(--silver-deep) 58%,
+    var(--silver) 82%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 color-mix(in oklab, var(--silver-light) 70%, transparent));
+}
+
+@utility silver-button {
+  border: 1px solid var(--silver-deep);
+  color: var(--primary);
+  background: linear-gradient(
+    120deg,
+    var(--silver-deep),
+    var(--silver-light) 42%,
+    var(--silver) 70%,
+    var(--silver-light)
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--silver-light) 90%, transparent),
+    0 8px 24px color-mix(in oklab, var(--silver-deep) 22%, transparent);
+
+  &:hover {
+    filter: brightness(1.06);
+  }
+}
+
+@utility sparkle-field {
+  &::before,
+  &::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+    background-image:
+      radial-gradient(circle at 12% 18%, var(--silver-light) 0 1px, transparent 2px),
+      radial-gradient(circle at 86% 24%, var(--silver-deep) 0 1px, transparent 2px),
+      radial-gradient(circle at 22% 72%, var(--silver-light) 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 78% 82%, var(--silver-deep) 0 1px, transparent 2px);
+    background-size: 94px 113px, 137px 149px, 173px 157px, 121px 169px;
+    opacity: 0.52;
+  }
+
+  &::after {
+    transform: rotate(180deg);
+    opacity: 0.28;
+  }
 }
 
 @keyframes fade-rise {
@@ -210,4 +274,11 @@
 
 .glow-slow {
   animation: soft-glow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal.is-visible,
+  .glow-slow {
+    animation: none;
+  }
 }
