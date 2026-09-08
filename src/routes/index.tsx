@@ -5,7 +5,7 @@ import { Countdown } from "@/components/invitation/Countdown";
 import { Reveal } from "@/components/invitation/Reveal";
 import { RsvpForm } from "@/components/invitation/RsvpForm";
 import { Trivia } from "@/components/invitation/Trivia";
-import bokehAsset from "@/assets/noche-estrellas.jpg.asset.json";
+import silverBackground from "@/assets/fondo-plateado-milu.jpg";
 import portraitAsset from "@/assets/milu-retrato.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -69,18 +69,18 @@ function Invitation() {
         }`}
       >
         <img
-          src={bokehAsset.url}
+          src={silverBackground}
           alt=""
           width={912}
           height={1280}
-          className="pointer-events-none absolute inset-0 size-full object-cover opacity-60"
+          className="pointer-events-none absolute inset-0 size-full object-cover"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/60 via-background/30 to-background/80" />
-        <p className="eyebrow relative">Bienvenido</p>
-        <h1 className="relative mt-6 font-display text-5xl font-light tracking-wide text-foreground">
-          Mis 15 · Milu
+        <div className="pointer-events-none absolute inset-0 bg-background/10" />
+        <h1 className="relative font-display text-6xl font-light tracking-wide text-foreground">
+          Mis XV
         </h1>
-        <p className="relative mt-5 max-w-xs text-[11px] uppercase leading-relaxed tracking-[0.2em] text-muted-foreground">
+        <p className="relative mt-2 font-script text-7xl text-foreground">Milu</p>
+        <p className="relative mt-6 max-w-xs text-[11px] uppercase leading-relaxed tracking-[0.2em] text-muted-foreground">
           Quiero que seas parte de esta noche tan importante para mí
         </p>
         <button
@@ -94,13 +94,13 @@ function Invitation() {
       {/* Hero */}
       <header className="relative flex min-h-[92svh] flex-col items-center justify-center overflow-hidden px-7 text-center">
         <img
-          src={bokehAsset.url}
+          src={silverBackground}
           alt=""
           width={912}
           height={1280}
-          className="pointer-events-none absolute inset-0 size-full object-cover opacity-70"
+          className="pointer-events-none absolute inset-0 size-full object-cover"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/70 via-background/40 to-background" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/5 via-background/10 to-background" />
         <div className="relative w-full max-w-md">
           <p className="eyebrow">23 · 04 · 2027</p>
           <h2 className="mt-6 font-display text-6xl font-light leading-none tracking-wide text-foreground">
