@@ -252,6 +252,7 @@ function Invitation() {
           <div className="mt-10">
             <RsvpForm />
           </div>
+          <PhotoCarousel slides={CHILDHOOD_SLIDES} />
         </Reveal>
       </Section>
 
