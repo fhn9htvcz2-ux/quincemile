@@ -70,6 +70,29 @@ function Section({
 
 function Invitation() {
   const [entered, setEntered] = useState(false);
+  const [cuentaOpen, setCuentaOpen] = useState(false);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  const handleEnter = () => {
+    setEntered(true);
+    const audio = audioRef.current;
+    if (audio) {
+      audio.play().then(() => setMusicPlaying(true)).catch(() => setMusicPlaying(false));
+    }
+  };
+
+  const toggleMusic = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      audio.play().then(() => setMusicPlaying(true)).catch(() => setMusicPlaying(false));
+    } else {
+      audio.pause();
+      setMusicPlaying(false);
+    }
+  };
+
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
