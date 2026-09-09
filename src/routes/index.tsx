@@ -1,16 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { Countdown } from "@/components/invitation/Countdown";
 import { PhotoCarousel } from "@/components/invitation/PhotoCarousel";
 import { Reveal } from "@/components/invitation/Reveal";
 import { RsvpForm } from "@/components/invitation/RsvpForm";
 import { Trivia } from "@/components/invitation/Trivia";
+import audioAsset from "@/assets/musica-fondo.mp3.asset.json";
 import silverBackground from "@/assets/fondo-plateado-milu.jpg";
 import bebeAsset from "@/assets/milu-bebe.jpg.asset.json";
 import gimnasiaAsset from "@/assets/milu-gimnasia.jpg.asset.json";
 import nieveAsset from "@/assets/milu-nieve.jpg.asset.json";
 import portraitAsset from "@/assets/milu-retrato.jpg.asset.json";
+
 
 const CHILDHOOD_SLIDES = [
   { url: bebeAsset.url, alt: "Milu de bebé" },
