@@ -290,6 +290,47 @@ function Invitation() {
           Milu · 23 de abril 2027
         </p>
       </footer>
+
+      <audio ref={audioRef} src={audioAsset.url} loop preload="auto" />
+
+      {entered && (
+        <button
+          type="button"
+          onClick={toggleMusic}
+          aria-label={musicPlaying ? "Pausar música" : "Reproducir música"}
+          className="silver-button fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full p-0 text-lg shadow-lg transition-all"
+        >
+          {musicPlaying ? "⏸" : "♫"}
+        </button>
+      )}
+
+      {cuentaOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 px-6 backdrop-blur-sm"
+          onClick={() => setCuentaOpen(false)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            className="w-full max-w-sm border border-champagne/60 bg-background p-8 text-center shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <p className="font-display text-2xl font-light tracking-wide text-foreground">Regalos</p>
+            <p className="mt-5 text-sm uppercase tracking-[0.2em] text-muted-foreground">
+              Alias
+            </p>
+            <p className="mt-2 font-display text-3xl font-light text-champagne-deep">milena.iara.mp</p>
+            <button
+              type="button"
+              onClick={() => setCuentaOpen(false)}
+              className="silver-button mt-8 px-8 py-3 text-[11px] font-medium uppercase tracking-[0.28em] transition-all"
+            >
+              Cerrar
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
+
