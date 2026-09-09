@@ -1,16 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { Countdown } from "@/components/invitation/Countdown";
 import { PhotoCarousel } from "@/components/invitation/PhotoCarousel";
 import { Reveal } from "@/components/invitation/Reveal";
 import { RsvpForm } from "@/components/invitation/RsvpForm";
 import { Trivia } from "@/components/invitation/Trivia";
+import audioAsset from "@/assets/musica-fondo.mp3.asset.json";
 import silverBackground from "@/assets/fondo-plateado-milu.jpg";
 import bebeAsset from "@/assets/milu-bebe.jpg.asset.json";
 import gimnasiaAsset from "@/assets/milu-gimnasia.jpg.asset.json";
 import nieveAsset from "@/assets/milu-nieve.jpg.asset.json";
 import portraitAsset from "@/assets/milu-retrato.jpg.asset.json";
+
 
 const CHILDHOOD_SLIDES = [
   { url: bebeAsset.url, alt: "Milu de bebé" },
@@ -68,6 +70,29 @@ function Section({
 
 function Invitation() {
   const [entered, setEntered] = useState(false);
+  const [cuentaOpen, setCuentaOpen] = useState(false);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  const handleEnter = () => {
+    setEntered(true);
+    const audio = audioRef.current;
+    if (audio) {
+      audio.play().then(() => setMusicPlaying(true)).catch(() => setMusicPlaying(false));
+    }
+  };
+
+  const toggleMusic = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      audio.play().then(() => setMusicPlaying(true)).catch(() => setMusicPlaying(false));
+    } else {
+      audio.pause();
+      setMusicPlaying(false);
+    }
+  };
+
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
@@ -94,11 +119,12 @@ function Invitation() {
           Quiero que seas parte de esta noche tan importante para mí
         </p>
         <button
-          onClick={() => setEntered(true)}
+          onClick={handleEnter}
           className="silver-button relative mt-10 px-10 py-4 text-[11px] font-medium uppercase tracking-[0.3em] transition-all"
         >
           Ingresar
         </button>
+
       </div>
 
       {/* Hero */}
@@ -220,12 +246,14 @@ function Invitation() {
             Nada es más importante que tu presencia, pero si deseás hacerme un presente podés
             depositarlo en la siguiente cuenta
           </p>
-          <a
-            href="#cuenta"
+          <button
+            type="button"
+            onClick={() => setCuentaOpen(true)}
             className="silver-button mt-8 inline-block px-8 py-3 text-[11px] font-medium uppercase tracking-[0.28em] transition-all"
           >
             Ver cuenta
-          </a>
+          </button>
+
         </Reveal>
       </Section>
 
@@ -262,6 +290,47 @@ function Invitation() {
           Milu · 23 de abril 2027
         </p>
       </footer>
+
+      <audio ref={audioRef} src={audioAsset.url} loop preload="auto" />
+
+      {entered && (
+        <button
+          type="button"
+          onClick={toggleMusic}
+          aria-label={musicPlaying ? "Pausar música" : "Reproducir música"}
+          className="silver-button fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full p-0 text-lg shadow-lg transition-all"
+        >
+          {musicPlaying ? "⏸" : "♫"}
+        </button>
+      )}
+
+      {cuentaOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 px-6 backdrop-blur-sm"
+          onClick={() => setCuentaOpen(false)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            className="w-full max-w-sm border border-champagne/60 bg-background p-8 text-center shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <p className="font-display text-2xl font-light tracking-wide text-foreground">Regalos</p>
+            <p className="mt-5 text-sm uppercase tracking-[0.2em] text-muted-foreground">
+              Alias
+            </p>
+            <p className="mt-2 font-display text-3xl font-light text-champagne-deep">milena.iara.mp</p>
+            <button
+              type="button"
+              onClick={() => setCuentaOpen(false)}
+              className="silver-button mt-8 px-8 py-3 text-[11px] font-medium uppercase tracking-[0.28em] transition-all"
+            >
+              Cerrar
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
+
