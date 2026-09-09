@@ -119,11 +119,12 @@ function Invitation() {
           Quiero que seas parte de esta noche tan importante para mí
         </p>
         <button
-          onClick={() => setEntered(true)}
+          onClick={handleEnter}
           className="silver-button relative mt-10 px-10 py-4 text-[11px] font-medium uppercase tracking-[0.3em] transition-all"
         >
           Ingresar
         </button>
+
       </div>
 
       {/* Hero */}
