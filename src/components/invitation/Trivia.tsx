@@ -45,7 +45,7 @@ export function Trivia() {
     return (
       <button
         onClick={() => setStarted(true)}
-        className="border border-champagne px-8 py-3 text-[11px] font-medium uppercase tracking-[0.28em] text-champagne-deep transition-colors hover:bg-champagne/20"
+        className="silver-button px-8 py-3 text-[11px] font-medium uppercase tracking-[0.28em] transition-all"
       >
         Comenzar trivia
       </button>
