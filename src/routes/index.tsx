@@ -246,12 +246,14 @@ function Invitation() {
             Nada es más importante que tu presencia, pero si deseás hacerme un presente podés
             depositarlo en la siguiente cuenta
           </p>
-          <a
-            href="#cuenta"
+          <button
+            type="button"
+            onClick={() => setCuentaOpen(true)}
             className="silver-button mt-8 inline-block px-8 py-3 text-[11px] font-medium uppercase tracking-[0.28em] transition-all"
           >
             Ver cuenta
-          </a>
+          </button>
+
         </Reveal>
       </Section>
 
