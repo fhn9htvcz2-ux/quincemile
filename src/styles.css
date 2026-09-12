@@ -151,6 +151,8 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+  --night: oklch(0.18 0.05 258);
+  --night-soft: oklch(0.28 0.07 258);
 }
 
 @layer base {
