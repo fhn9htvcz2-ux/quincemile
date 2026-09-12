@@ -35,6 +35,8 @@
   --color-silver-light: var(--silver-light);
   --color-silver: var(--silver);
   --color-silver-deep: var(--silver-deep);
+  --color-night: var(--night);
+  --color-night-soft: var(--night-soft);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
