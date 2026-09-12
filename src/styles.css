@@ -35,6 +35,8 @@
   --color-silver-light: var(--silver-light);
   --color-silver: var(--silver);
   --color-silver-deep: var(--silver-deep);
+  --color-night: var(--night);
+  --color-night-soft: var(--night-soft);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -98,6 +100,8 @@
   --silver-light: oklch(0.96 0.006 260);
   --silver: oklch(0.76 0.018 258);
   --silver-deep: oklch(0.49 0.028 258);
+  --night: oklch(0.22 0.06 258);
+  --night-soft: oklch(0.32 0.08 258);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -147,6 +151,8 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+  --night: oklch(0.18 0.05 258);
+  --night-soft: oklch(0.28 0.07 258);
 }
 
 @layer base {
@@ -206,17 +212,18 @@
   position: relative;
   overflow: hidden;
   border: 1px solid var(--silver-deep);
-  color: var(--primary);
+  color: var(--silver-light);
+  text-shadow: 0 1px 2px color-mix(in oklab, var(--night) 70%, transparent);
   background: linear-gradient(
     120deg,
-    var(--silver-deep),
-    var(--silver-light) 42%,
-    var(--silver) 70%,
-    var(--silver-light)
+    var(--night) 0%,
+    var(--night-soft) 42%,
+    var(--night) 70%,
+    var(--night-soft) 100%
   );
   box-shadow:
-    inset 0 1px 0 color-mix(in oklab, var(--silver-light) 90%, transparent),
-    0 8px 24px color-mix(in oklab, var(--silver-deep) 22%, transparent);
+    inset 0 1px 0 color-mix(in oklab, var(--silver-light) 25%, transparent),
+    0 8px 24px color-mix(in oklab, var(--night) 35%, transparent);
 
   &::before {
     position: absolute;
@@ -246,7 +253,7 @@
   }
 
   &:hover {
-    filter: brightness(1.06);
+    filter: brightness(1.08);
   }
 }
 

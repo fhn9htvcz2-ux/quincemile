@@ -10,10 +10,13 @@ function diff(target: Date) {
   };
 }
 
+const PLACEHOLDER = { dias: 0, horas: 0, minutos: 0, segundos: 0 };
+
 export function Countdown({ target }: { target: Date }) {
-  const [time, setTime] = useState(() => diff(target));
+  const [time, setTime] = useState(PLACEHOLDER);
 
   useEffect(() => {
+    setTime(diff(target));
     const id = setInterval(() => setTime(diff(target)), 1000);
     return () => clearInterval(id);
   }, [target]);

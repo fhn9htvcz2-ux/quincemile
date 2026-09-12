@@ -63,7 +63,7 @@ export function Trivia() {
         </p>
         <button
           onClick={reset}
-          className="mt-6 border border-border px-8 py-3 text-[11px] font-medium uppercase tracking-[0.28em] text-ink-soft transition-colors hover:bg-secondary"
+          className="silver-button mt-6 px-8 py-3 text-[11px] font-medium uppercase tracking-[0.28em] transition-all"
         >
           Volver a intentar
         </button>
