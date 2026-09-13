@@ -8,6 +8,7 @@ const labelClass = "text-[10px] font-medium uppercase tracking-[0.24em] text-mut
 export function RsvpForm() {
   const [sent, setSent] = useState(false);
   const [asiste, setAsiste] = useState<"si" | "no" | null>(null);
+  const [personas, setPersonas] = useState(1);
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -33,14 +34,29 @@ export function RsvpForm() {
         <label className={labelClass} htmlFor="nombre">
           Nombre y apellido
         </label>
-        <input id="nombre" required placeholder="Tu nombre completo" className={fieldClass} />
+        <input
+          id="nombre"
+          name="nombre"
+          required
+          minLength={3}
+          maxLength={100}
+          autoComplete="name"
+          placeholder="Tu nombre completo"
+          className={fieldClass}
+        />
       </div>
 
       <div>
         <label className={labelClass} htmlFor="personas">
           Número de personas
         </label>
-        <select id="personas" className={fieldClass} defaultValue="1">
+        <select
+          id="personas"
+          name="personas"
+          className={fieldClass}
+          value={personas}
+          onChange={(event) => setPersonas(Number(event.target.value))}
+        >
           {[1, 2, 3, 4, 5, 6].map((n) => (
             <option key={n} value={n}>
               {n} {n === 1 ? "persona" : "personas"}
@@ -79,27 +95,85 @@ export function RsvpForm() {
 
       <div>
         <label className={labelClass} htmlFor="menu">
-          ¿Algún requerimiento en la alimentación?
+          ¿Tenés algún requerimiento en la alimentación?
         </label>
-        <select id="menu" className={fieldClass} defaultValue="Ninguno">
+        <select id="menu" name="menu" className={fieldClass} defaultValue="Ninguno">
           {["Ninguno", "Vegano", "Vegetariano", "Celíaco", "Intolerante a la lactosa"].map((o) => (
             <option key={o}>{o}</option>
           ))}
         </select>
       </div>
 
+      {personas > 1 && (
+        <fieldset className="flex flex-col gap-7 border-y border-border py-7">
+          <legend className="px-3 text-center font-display text-2xl font-light text-foreground">
+            {personas === 2 ? "Tu acompañante" : "Tus acompañantes"}
+          </legend>
+          {Array.from({ length: personas - 1 }, (_, index) => (
+            <div key={index} className="flex flex-col gap-5">
+              <p className={labelClass}>Acompañante {index + 1}</p>
+              <div>
+                <label className={labelClass} htmlFor={`acompanante-${index}-nombre`}>
+                  Nombre y apellido
+                </label>
+                <input
+                  id={`acompanante-${index}-nombre`}
+                  name={`acompanante-${index}-nombre`}
+                  required
+                  minLength={3}
+                  maxLength={100}
+                  autoComplete="name"
+                  placeholder="Nombre completo"
+                  className={fieldClass}
+                />
+              </div>
+              <div>
+                <label className={labelClass} htmlFor={`acompanante-${index}-menu`}>
+                  Requerimiento alimenticio
+                </label>
+                <select
+                  id={`acompanante-${index}-menu`}
+                  name={`acompanante-${index}-menu`}
+                  className={fieldClass}
+                  defaultValue="Ninguno"
+                >
+                  {["Ninguno", "Vegano", "Vegetariano", "Celíaco", "Intolerante a la lactosa"].map(
+                    (option) => (
+                      <option key={option}>{option}</option>
+                    ),
+                  )}
+                </select>
+              </div>
+            </div>
+          ))}
+        </fieldset>
+      )}
+
       <div>
         <label className={labelClass} htmlFor="cancion">
           ¿Qué canción no puede faltar?
         </label>
-        <input id="cancion" placeholder="Tu tema para la pista" className={fieldClass} />
+        <input
+          id="cancion"
+          name="cancion"
+          maxLength={150}
+          placeholder="Tu tema para la pista"
+          className={fieldClass}
+        />
       </div>
 
       <div>
         <label className={labelClass} htmlFor="mensaje">
           Sumá un mensaje bonito
         </label>
-        <textarea id="mensaje" rows={3} placeholder="Escribime unas palabras" className={fieldClass} />
+        <textarea
+          id="mensaje"
+          name="mensaje"
+          rows={3}
+          maxLength={1000}
+          placeholder="Escribime unas palabras"
+          className={fieldClass}
+        />
       </div>
 
       <button

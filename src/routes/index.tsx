@@ -300,7 +300,14 @@ function Invitation() {
           aria-label={musicPlaying ? "Pausar música" : "Reproducir música"}
           className="silver-button fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full p-0 text-lg shadow-lg transition-all"
         >
-          {musicPlaying ? "⏸" : "♫"}
+          {musicPlaying ? (
+            <span aria-hidden="true" className="flex items-center gap-1">
+              <span className="h-4 w-0.5 bg-silver-light" />
+              <span className="h-4 w-0.5 bg-silver-light" />
+            </span>
+          ) : (
+            <span aria-hidden="true">♫</span>
+          )}
         </button>
       )}
 
