@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Bundle the invitation's custom name font locally with its license and load it through CSS @font-face; this keeps the same lettering available without relying on a third-party font stylesheet.
