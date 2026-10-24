@@ -4,6 +4,14 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@font-face {
+  font-family: "Rasley Heights";
+  src: url("/fonts/rasley-heights.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 /*
  * Design system definition.
  *
@@ -20,7 +28,7 @@
 
 @theme inline {
   --font-display: "Cormorant Garamond", serif;
-  --font-script: "Alex Brush", cursive;
+  --font-script: "Rasley Heights", cursive;
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

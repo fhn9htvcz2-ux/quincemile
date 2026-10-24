@@ -114,7 +114,7 @@ function Invitation() {
         <h1 className="relative font-display text-6xl font-light tracking-wide text-foreground">
           Mis XV
         </h1>
-        <p className="relative mt-2 font-script text-7xl text-foreground">Milu</p>
+        <p className="relative mt-2 px-8 font-script text-7xl leading-[1.6] text-foreground">Milu</p>
         <p className="relative mt-6 max-w-xs text-[11px] uppercase leading-relaxed tracking-[0.2em] text-muted-foreground">
           Quiero que seas parte de esta noche tan importante para mí
         </p>
@@ -142,7 +142,7 @@ function Invitation() {
           <h2 className="mt-6 font-display text-6xl font-light leading-none tracking-wide text-foreground">
             Mis <span className="italic">XV</span>
           </h2>
-          <p className="mt-3 font-script text-6xl font-normal text-foreground">
+          <p className="mt-3 px-8 font-script text-6xl font-normal leading-[1.6] text-foreground">
             Milu
           </p>
           <div className="mt-8">
