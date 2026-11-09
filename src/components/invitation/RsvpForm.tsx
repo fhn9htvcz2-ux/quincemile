@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from "react";
 
+import { supabase } from "@/integrations/supabase/client";
+
 const fieldClass =
   "w-full border-0 border-b border-border bg-transparent px-0 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-champagne focus:outline-none";
 
@@ -10,8 +12,37 @@ export function RsvpForm() {
   const [asiste, setAsiste] = useState<"si" | "no" | null>(null);
   const [personas, setPersonas] = useState(1);
 
-  const onSubmit = (e: FormEvent) => {
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!asiste) {
+      setError("Elegí si confirmás o no tu asistencia.");
+      return;
+    }
+    const f = new FormData(e.currentTarget);
+    const text = (k: string) => String(f.get(k) ?? "").trim();
+    const acompanantes = Array.from({ length: personas - 1 }, (_, i) => ({
+      nombre: text(`acompanante-${i}-nombre`),
+      menu: text(`acompanante-${i}-menu`) || "Ninguno",
+    }));
+    setSaving(true);
+    setError(null);
+    const { error: insertError } = await supabase.from("rsvps").insert({
+      nombre: text("nombre"),
+      asiste: asiste === "si",
+      personas,
+      menu: text("menu") || "Ninguno",
+      acompanantes,
+      cancion: text("cancion") || null,
+      mensaje: text("mensaje") || null,
+    });
+    setSaving(false);
+    if (insertError) {
+      setError("No pudimos enviar tu confirmación. Probá de nuevo.");
+      return;
+    }
     setSent(true);
   };
 
@@ -176,11 +207,14 @@ export function RsvpForm() {
         />
       </div>
 
+      {error && <p role="alert" className="text-center text-xs text-destructive">{error}</p>}
+
       <button
         type="submit"
-        className="silver-button mt-2 px-8 py-4 text-[11px] font-medium uppercase tracking-[0.3em] transition-all"
+        disabled={saving}
+        className="silver-button mt-2 px-8 py-4 text-[11px] font-medium uppercase tracking-[0.3em] transition-all disabled:opacity-70"
       >
-        Enviar confirmación
+        {saving ? "Enviando…" : "Enviar confirmación"}
       </button>
     </form>
   );

@@ -10,3 +10,5 @@
 <!-- LOVABLE:END -->
 
 - Bundle the invitation's custom name font locally with its license and load it through CSS @font-face; this keeps the same lettering available without relying on a third-party font stylesheet.
+- RSVP inserts are public but reads require the protected admin role; only the verified owner email receives that role through an Auth lifecycle trigger, never user-editable metadata.
+- The confirmations page reads through the browser Cloud client under RLS and offers passwordless email access; guest form submission must only show success after the insert succeeds.
