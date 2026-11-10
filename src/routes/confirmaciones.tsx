@@ -62,14 +62,25 @@ function ConfirmationsPage() {
     e.preventDefault();
     setSending(true);
     setError(null);
-    const value = String(new FormData(e.currentTarget).get("email") ?? "").trim();
-    const { error: otpError } = await supabase.auth.signInWithOtp({
-      email: value,
-      options: { emailRedirectTo: `${window.location.origin}/confirmaciones` },
-    });
-    if (otpError) setError("No pudimos enviar el enlace. Probá de nuevo.");
-    else setSent(true);
+    const fd = new FormData(e.currentTarget);
+    const value = String(fd.get("email") ?? "").trim();
+    const password = String(fd.get("password") ?? "");
+    const { error: pwError } = await supabase.auth.signInWithPassword({ email: value, password });
+    if (pwError) setError("Mail o contraseña incorrectos.");
+    else await load();
     setSending(false);
+  };
+
+  const sendReset = async () => {
+    const input = document.getElementById("email") as HTMLInputElement | null;
+    const value = input?.value.trim() ?? "";
+    if (!value) { setError("Escribí tu mail primero."); return; }
+    setError(null);
+    const { error: resetError } = await supabase.auth.resetPasswordForEmail(value, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    if (resetError) setError("No pudimos enviar el enlace. Probá de nuevo.");
+    else setSent(true);
   };
 
   const summary = summarizeRsvps(rows ?? []);
@@ -85,13 +96,16 @@ function ConfirmationsPage() {
         {ready && !email && (
           <form onSubmit={signIn} className="mx-auto mt-10 flex max-w-sm flex-col gap-4 text-center">
             {sent ? (
-              <p className="text-sm text-muted-foreground">Te enviamos un enlace. Abrilo desde tu correo para entrar.</p>
+              <p className="text-sm text-muted-foreground">Te enviamos un enlace a tu correo para crear tu contraseña.</p>
             ) : (
               <>
-                <label htmlFor="email" className="eyebrow">Tu correo</label>
-                <input id="email" name="email" type="email" required className="border-b border-border bg-transparent py-3 text-center text-sm focus:outline-none" />
+                <label htmlFor="email" className="eyebrow">Mail</label>
+                <input id="email" name="email" type="email" required autoComplete="email" className="border-b border-border bg-transparent py-3 text-center text-sm focus:outline-none" />
+                <label htmlFor="password" className="eyebrow">Contraseña</label>
+                <input id="password" name="password" type="password" required autoComplete="current-password" className="border-b border-border bg-transparent py-3 text-center text-sm focus:outline-none" />
                 {error && <p className="text-xs text-destructive">{error}</p>}
-                <Button type="submit" disabled={sending} className="silver-button h-auto px-8 py-3 text-[11px] uppercase tracking-[0.28em]">{sending ? "Enviando…" : "Recibir enlace"}</Button>
+                <Button type="submit" disabled={sending} className="silver-button h-auto px-8 py-3 text-[11px] uppercase tracking-[0.28em]">{sending ? "Entrando…" : "Entrar"}</Button>
+                <button type="button" onClick={sendReset} className="text-xs text-muted-foreground underline">Crear u olvidé mi contraseña</button>
               </>
             )}
           </form>
