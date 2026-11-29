@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Countdown } from "@/components/invitation/Countdown";
 import { PhotoCarousel } from "@/components/invitation/PhotoCarousel";
@@ -38,6 +38,9 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [
+      { rel: "preload", href: "/fonts/rasley-heights.otf", as: "font", type: "font/otf", crossOrigin: "anonymous" },
+    ],
   }),
   component: Invitation,
 });
@@ -69,10 +72,23 @@ function Section({
 }
 
 function Invitation() {
+  const [nameFontReady, setNameFontReady] = useState(false);
   const [entered, setEntered] = useState(false);
   const [cuentaOpen, setCuentaOpen] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
+
+  useEffect(() => {
+    let active = true;
+    void document.fonts.load('400 72px "Rasley Heights"', "Milu")
+      .then((fonts) => {
+        if (active && fonts.length > 0) setNameFontReady(true);
+      })
+      .catch(() => {
+        // Never reveal fallback lettering if the custom font cannot load.
+      });
+    return () => { active = false; };
+  }, []);
 
   const handleEnter = () => {
     setEntered(true);
@@ -114,7 +130,7 @@ function Invitation() {
         <h1 className="relative font-display text-6xl font-light tracking-wide text-foreground">
           Mis XV
         </h1>
-        <p className="relative mt-2 px-8 font-script text-7xl leading-[1.6] text-foreground">Milu</p>
+        <p className={`relative mt-2 px-8 font-script text-7xl leading-[1.6] text-foreground ${nameFontReady ? "visible" : "invisible"}`}>Milu</p>
         <p className="relative mt-6 max-w-xs text-[11px] uppercase leading-relaxed tracking-[0.2em] text-muted-foreground">
           Quiero que seas parte de esta noche tan importante para mí
         </p>
@@ -142,7 +158,7 @@ function Invitation() {
           <h2 className="mt-6 font-display text-6xl font-light leading-none tracking-wide text-foreground">
             Mis <span className="italic">XV</span>
           </h2>
-          <p className="mt-3 px-8 font-script text-6xl font-normal leading-[1.6] text-foreground">
+          <p className={`mt-3 px-8 font-script text-6xl font-normal leading-[1.6] text-foreground ${nameFontReady ? "visible" : "invisible"}`}>
             Milu
           </p>
           <div className="mt-8">
