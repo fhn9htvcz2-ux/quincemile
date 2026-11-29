@@ -235,7 +235,9 @@ function Invitation() {
             Pueden subir todas sus fotos del evento a mi álbum compartido
           </p>
           <a
-            href="#album"
+            href="https://drive.google.com/drive/folders/1hnCZ6TLwYVJs2un1ODlLqYQUoV87f983"
+            target="_blank"
+            rel="noreferrer"
             className="silver-button mt-8 inline-block px-8 py-3 text-[11px] font-medium uppercase tracking-[0.28em] transition-all"
           >
             Ir al álbum
